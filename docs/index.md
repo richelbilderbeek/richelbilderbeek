@@ -7,6 +7,7 @@ so you can browse and search them all in one place:
 - [Teaching](teaching/README.md)
 - [Tools](tools/README.md)
 - [Libraries and packages](libraries_and_packages/README.md)
+- [Machines](machines/README.md)
 
 The content is not stored here: it is collected from the original
 repositories every time this website is built.

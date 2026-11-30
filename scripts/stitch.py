@@ -32,6 +32,7 @@ SITES = [
     ("teaching", "richelbilderbeek/teaching", "main"),
     ("tools", "richelbilderbeek/tools", "master"),
     ("libraries_and_packages", "richelbilderbeek/libraries_and_packages", "main"),
+    ("machines", "richelbilderbeek/machines", "main"),
 ]
 
 ROOT = Path(__file__).resolve().parent.parent
