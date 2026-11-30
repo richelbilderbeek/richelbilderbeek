@@ -1,0 +1,43 @@
+# Stitches the websites together and publishes the result on GitHub Pages.
+# Adapted from https://zensical.org/docs/publish-your-site/#with-github-actions
+name: Create Zensical website
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  # Rebuild daily, to pick up changes in the stitched websites
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  create_zensical_website:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+      - run: pip install zensical
+      - run: python3 scripts/stitch.py
+      - run: zensical build --clean
+        working-directory: build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/site
+      - id: deployment
+        uses: actions/deploy-pages@v4

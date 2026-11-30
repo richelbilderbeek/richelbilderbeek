@@ -1,0 +1,34 @@
+# Template for the super-website.
+# scripts/stitch.py fills in the nav and writes the result to build/zensical.toml
+[project]
+site_name = "Richèl Bilderbeek"
+site_url = "https://richelbilderbeek.github.io/richelbilderbeek/"
+repo_url = "https://github.com/richelbilderbeek/richelbilderbeek"
+
+nav = []  # filled in by scripts/stitch.py
+
+[project.theme]
+variant = "classic"
+palette.primary = "orange"
+favicon = "games/pics/r_written.svg"
+logo = "games/pics/r_written.svg"
+language = "en"
+features = [
+    "announce.dismiss",
+    "content.code.annotate",
+    "content.code.copy",
+    "content.footnote.tooltips",
+    "content.tabs.link",
+    "content.tooltips",
+    "navigation.footer",
+    "navigation.indexes",
+    "navigation.instant",
+    "navigation.instant.prefetch",
+    "navigation.path",
+    # One tab per stitched website
+    "navigation.tabs",
+    "navigation.top",
+    "navigation.tracking",
+    "search.highlight",
+    "toc.integrate",
+]

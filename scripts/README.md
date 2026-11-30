@@ -1,0 +1,50 @@
+# How the super-website works
+
+[![Create Zensical website](https://github.com/richelbilderbeek/richelbilderbeek/actions/workflows/create_zensical_website.yaml/badge.svg)](https://github.com/richelbilderbeek/richelbilderbeek/actions/workflows/create_zensical_website.yaml)
+
+A super-website that combines these Zensical websites into one,
+with one navigation and one search:
+
+Website                 | Repository
+------------------------|------------------------------------------------------------------------------------------------
+[Games](https://richelbilderbeek.github.io/games/)                                   | [games](https://github.com/richelbilderbeek/games)
+[Teaching](https://richelbilderbeek.github.io/teaching/)                             | [teaching](https://github.com/richelbilderbeek/teaching)
+[Tools](https://richelbilderbeek.github.io/tools/)                                   | [tools](https://github.com/richelbilderbeek/tools)
+[Libraries and packages](https://richelbilderbeek.github.io/libraries_and_packages/) | [libraries_and_packages](https://github.com/richelbilderbeek/libraries_and_packages)
+
+The combined website is at <https://richelbilderbeek.github.io/richelbilderbeek/>.
+
+## How it works
+
+This repository holds no content of those websites. Instead,
+[scripts/stitch.py](stitch.py):
+
+1. clones each repository,
+2. copies its `docs` folder to `build/docs/[name]`,
+3. takes the `nav` from its `zensical.toml`, prefixes it with `[name]/`
+   and adds it as one section (a tab) to the combined nav,
+4. writes `build/zensical.toml`, based on [zensical.toml](../zensical.toml).
+
+The landing page is [docs/index.md](../docs/index.md).
+
+[A GitHub Actions workflow](../.github/workflows/create_zensical_website.yaml)
+does this, builds the website and publishes it on GitHub Pages.
+It runs on every push, daily and on demand.
+
+## Build locally
+
+```bash
+pip install zensical
+python3 scripts/stitch.py
+cd build
+zensical serve
+```
+
+## Add a website
+
+Add a line to `SITES` in [scripts/stitch.py](stitch.py)
+and a link in [docs/index.md](../docs/index.md).
+
+## Setup
+
+In the repository settings, under 'Pages', set 'Source' to 'GitHub Actions'.
