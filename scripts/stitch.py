@@ -5,7 +5,8 @@ For each source repository listed in SITES this script:
 
 1. shallow-clones the repository into build/sources/<name>,
 2. copies its docs/ folder to build/docs/<name>/,
-3. reads the 'nav' from its zensical.toml and prefixes every page
+3. reads the 'nav' from its zensical.toml (or mkdocs.yml)
+   and prefixes every page
    with '<name>/', so it becomes one section of the combined nav.
 
 It then writes build/zensical.toml, based on zensical.toml in this
@@ -26,6 +27,8 @@ import subprocess
 import tomllib
 from pathlib import Path
 
+import yaml
+
 # (folder name in the super-website, GitHub repository, branch)
 SITES = [
     ("games", "richelbilderbeek/games", "main"),
@@ -33,6 +36,7 @@ SITES = [
     ("tools", "richelbilderbeek/tools", "master"),
     ("libraries_and_packages", "richelbilderbeek/libraries_and_packages", "main"),
     ("machines", "richelbilderbeek/machines", "main"),
+    ("music", "richelbilderbeek/music", "main"),
 ]
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -79,9 +83,33 @@ def to_toml(value) -> str:
     raise TypeError(f"Cannot serialize {value!r}")
 
 
+class _IgnoreTagsLoader(yaml.SafeLoader):
+    """YAML loader that ignores tags such as '!!python/name:...'."""
+
+
+_IgnoreTagsLoader.add_multi_constructor("", lambda loader, suffix, node: None)
+
+
+def read_config(source: Path) -> dict:
+    """Read the configuration of a website.
+
+    Returns a dict with (at most) the keys 'site_name' and 'nav',
+    from zensical.toml or, if absent, from mkdocs.yml.
+    """
+    zensical_toml = source / "zensical.toml"
+    if zensical_toml.exists():
+        with open(zensical_toml, "rb") as f:
+            return tomllib.load(f).get("project", {})
+    mkdocs_yml = source / "mkdocs.yml"
+    if mkdocs_yml.exists():
+        with open(mkdocs_yml, encoding="utf-8") as f:
+            return yaml.load(f, Loader=_IgnoreTagsLoader) or {}
+    return {}
+
+
 def section_title(config: dict, name: str) -> str:
     """Title of a section, taken from the site name of that website."""
-    title = config.get("project", {}).get("site_name", name)
+    title = config.get("site_name", name)
     return title.replace("Richèl Bilderbeek's ", "").capitalize()
 
 
@@ -100,9 +128,8 @@ def main() -> None:
         source = SOURCES / name
         clone(repo, branch, source)
         shutil.copytree(source / "docs", DOCS / name)
-        with open(source / "zensical.toml", "rb") as f:
-            config = tomllib.load(f)
-        site_nav = config.get("project", {}).get("nav", ["README.md"])
+        config = read_config(source)
+        site_nav = config.get("nav", ["README.md"])
         nav.append({section_title(config, name): prefix_nav(site_nav, name)})
 
     template = (ROOT / "zensical.toml").read_text(encoding="utf-8")

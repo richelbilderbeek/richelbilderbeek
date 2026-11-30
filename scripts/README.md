@@ -12,6 +12,7 @@ Website                 | Repository
 [Tools](https://richelbilderbeek.github.io/tools/)                                   | [tools](https://github.com/richelbilderbeek/tools)
 [Libraries and packages](https://richelbilderbeek.github.io/libraries_and_packages/) | [libraries_and_packages](https://github.com/richelbilderbeek/libraries_and_packages)
 [Machines](https://richelbilderbeek.github.io/machines/)                               | [machines](https://github.com/richelbilderbeek/machines)
+[Music](https://richelbilderbeek.github.io/music/)                                     | [music](https://github.com/richelbilderbeek/music)
 
 The combined website is at <https://richelbilderbeek.github.io/richelbilderbeek/>.
 
@@ -22,7 +23,7 @@ This repository holds no content of those websites. Instead,
 
 1. clones each repository,
 2. copies its `docs` folder to `build/docs/[name]`,
-3. takes the `nav` from its `zensical.toml`, prefixes it with `[name]/`
+3. takes the `nav` from its `zensical.toml` (or `mkdocs.yml`), prefixes it with `[name]/`
    and adds it as one section (a tab) to the combined nav,
 4. writes `build/zensical.toml`, based on [zensical.toml](../zensical.toml).
 
