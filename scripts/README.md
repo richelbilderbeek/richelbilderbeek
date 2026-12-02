@@ -33,7 +33,7 @@ The landing page is [docs/index.md](../docs/index.md).
 
 [A GitHub Actions workflow](../.github/workflows/create_zensical_website.yaml)
 does this, builds the website and publishes it on GitHub Pages.
-It runs on every push, daily and on demand.
+It runs on every push, daily around midnight and on demand.
 
 ## Build locally
 

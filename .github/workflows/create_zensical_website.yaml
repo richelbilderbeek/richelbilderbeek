@@ -7,9 +7,10 @@ on:
   push:
     branches:
       - main
-  # Rebuild daily, to pick up changes in the stitched websites
+  # Rebuild daily around midnight Stockholm time (cron is in UTC),
+  # to pick up changes in the stitched websites
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "7 23 * * *"
 
 permissions:
   contents: read
