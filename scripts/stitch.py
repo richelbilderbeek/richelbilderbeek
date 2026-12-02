@@ -37,6 +37,8 @@ SITES = [
     ("libraries_and_packages", "richelbilderbeek/libraries_and_packages", "main"),
     ("machines", "richelbilderbeek/machines", "main"),
     ("music", "richelbilderbeek/music", "main"),
+    ("richelcult", "richelbilderbeek/richelcult", "main"),
+    ("levend_cluedo", "richelbilderbeek/levend_cluedo", "main"),
 ]
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -110,7 +112,9 @@ def read_config(source: Path) -> dict:
 def section_title(config: dict, name: str) -> str:
     """Title of a section, taken from the site name of that website."""
     title = config.get("site_name", name)
-    return title.replace("Richèl Bilderbeek's ", "").capitalize()
+    title = title.replace("Richèl Bilderbeek's ", "")
+    # Uppercase the first letter only, to keep e.g. 'RichelCult'
+    return title[:1].upper() + title[1:]
 
 
 def main() -> None:

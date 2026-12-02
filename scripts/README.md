@@ -13,6 +13,8 @@ Website                 | Repository
 [Libraries and packages](https://richelbilderbeek.github.io/libraries_and_packages/) | [libraries_and_packages](https://github.com/richelbilderbeek/libraries_and_packages)
 [Machines](https://richelbilderbeek.github.io/machines/)                               | [machines](https://github.com/richelbilderbeek/machines)
 [Music](https://richelbilderbeek.github.io/music/)                                     | [music](https://github.com/richelbilderbeek/music)
+[RichelCult](https://richelbilderbeek.github.io/richelcult/)                           | [richelcult](https://github.com/richelbilderbeek/richelcult)
+[Levend Cluedo](https://richelbilderbeek.github.io/levend_cluedo/)                     | [levend_cluedo](https://github.com/richelbilderbeek/levend_cluedo)
 
 The combined website is at <https://richelbilderbeek.github.io/richelbilderbeek/>.
 

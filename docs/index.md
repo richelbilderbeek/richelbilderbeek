@@ -9,6 +9,8 @@ so you can browse and search them all in one place:
 - [Libraries and packages](libraries_and_packages/README.md)
 - [Machines](machines/README.md)
 - [Music](music/README.md)
+- [RichelCult](richelcult/README.md)
+- [Levend Cluedo](levend_cluedo/README.md)
 
 The content is not stored here: it is collected from the original
 repositories every time this website is built.
