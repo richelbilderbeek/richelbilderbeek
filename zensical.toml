@@ -5,6 +5,11 @@ site_name = "Richèl Bilderbeek"
 site_url = "https://richelbilderbeek.github.io/richelbilderbeek/"
 repo_url = "https://github.com/richelbilderbeek/richelbilderbeek"
 
+# Count visitors per page with GoatCounter, see docs/javascripts/goatcounter.js
+extra_javascript = [
+  "javascripts/goatcounter.js",
+]
+
 nav = []  # filled in by scripts/stitch.py
 
 [project.theme]
