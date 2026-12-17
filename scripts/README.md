@@ -25,9 +25,10 @@ This repository holds no content of those websites. Instead,
 
 1. clones each repository,
 2. copies its `docs` folder to `build/docs/[name]`,
-3. takes the `nav` from its `zensical.toml` (or `mkdocs.yml`), prefixes it with `[name]/`
+3. makes the title of its start page link to the original website,
+4. takes the `nav` from its `zensical.toml` (or `mkdocs.yml`), prefixes it with `[name]/`
    and adds it as one section (a tab) to the combined nav,
-4. writes `build/zensical.toml`, based on [zensical.toml](../zensical.toml).
+5. writes `build/zensical.toml`, based on [zensical.toml](../zensical.toml).
 
 The landing page is [docs/index.md](../docs/index.md).
 

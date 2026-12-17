@@ -5,9 +5,11 @@ For each source repository listed in SITES this script:
 
 1. shallow-clones the repository into build/sources/<name>,
 2. copies its docs/ folder to build/docs/<name>/,
-3. reads the 'nav' from its zensical.toml (or mkdocs.yml)
-   and prefixes every page
-   with '<name>/', so it becomes one section of the combined nav.
+3. makes the title of its start page (docs/README.md)
+   link to the original website,
+4. reads the 'nav' from its zensical.toml (or mkdocs.yml)
+   and prefixes every page with '<name>/',
+   so it becomes one section of the combined nav.
 
 It then writes build/zensical.toml, based on zensical.toml in this
 repository, with the combined nav filled in.
@@ -22,6 +24,7 @@ Usage:
     python3 scripts/stitch.py
 """
 
+import re
 import shutil
 import subprocess
 import tomllib
@@ -109,6 +112,22 @@ def read_config(source: Path) -> dict:
     return {}
 
 
+def site_url(config: dict, repo: str) -> str:
+    """URL of the original website, as in its config or else the GitHub Pages default."""
+    owner, name = repo.split("/")
+    return config.get("site_url") or f"https://{owner}.github.io/{name}/"
+
+
+def link_title(start_page: Path, url: str) -> None:
+    """Make the first '# Title' of a start page link to the original website."""
+    text = start_page.read_text(encoding="utf-8")
+    text = re.sub(
+        r"^# (?!\[)(.+?)\s*$", lambda m: f"# [{m.group(1)}]({url})",
+        text, count=1, flags=re.MULTILINE,
+    )
+    start_page.write_text(text, encoding="utf-8")
+
+
 def section_title(config: dict, name: str) -> str:
     """Title of a section, taken from the site name of that website."""
     title = config.get("site_name", name)
@@ -133,6 +152,9 @@ def main() -> None:
         clone(repo, branch, source)
         shutil.copytree(source / "docs", DOCS / name)
         config = read_config(source)
+        start_page = DOCS / name / "README.md"
+        if start_page.exists():
+            link_title(start_page, site_url(config, repo))
         site_nav = config.get("nav", ["README.md"])
         nav.append({section_title(config, name): prefix_nav(site_nav, name)})
 
