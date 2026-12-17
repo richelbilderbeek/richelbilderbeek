@@ -42,6 +42,7 @@ SITES = [
     ("music", "richelbilderbeek/music", "main"),
     ("richelcult", "richelbilderbeek/richelcult", "main"),
     ("levend_cluedo", "richelbilderbeek/levend_cluedo", "main"),
+    ("talks_and_papers", "richelbilderbeek/talks_and_papers", "main"),
 ]
 
 ROOT = Path(__file__).resolve().parent.parent
