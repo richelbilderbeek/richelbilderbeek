@@ -10,6 +10,10 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# Seasonal theme, e.g. Christmas in December.
+# Set by scripts/select_seasonal_theme.sh
+extra_css = ["stylesheets/seasonal_theme.css"]
+
 nav = []  # filled in by scripts/stitch.py
 
 [project.theme]

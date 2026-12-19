@@ -1,0 +1,115 @@
+/*
+ * Christmas theme for the website.
+ * Used in December, see scripts/select_seasonal_theme.sh
+ */
+
+:root,
+[data-md-color-primary][data-md-color-primary] {
+  --christmas-red: #b3121f;
+  --christmas-dark-red: #7d0c15;
+  --christmas-green: #1e6b3a;
+  --christmas-gold: #f2c14e;
+  --md-accent-fg-color: var(--christmas-green);
+  --md-typeset-a-color: var(--christmas-red);
+  --md-primary-fg-color: var(--christmas-red);
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-accent-fg-color: #4caf6d;
+  --md-typeset-a-color: #ff6b6b;
+}
+
+/* Red header and tabs, with a gold line below */
+.md-header,
+.md-tabs {
+  color: #ffffff;
+  background-color: var(--christmas-red);
+}
+
+.md-tabs {
+  border-bottom: 0.2rem solid var(--christmas-gold);
+}
+
+.md-header__button,
+.md-header__title,
+.md-header__source,
+.md-tabs__link,
+.md-tabs__link--active,
+.md-tabs__link:hover,
+.md-search__icon {
+  color: #ffffff;
+}
+
+/* Christmas tree next to the site name */
+.md-header__topic:first-child .md-ellipsis::after {
+  content: " 🎄";
+}
+
+/* Falling snow over the whole page; clicks go through it */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -100vh 0 0 0;
+  z-index: 10;
+  pointer-events: none;
+  background-image:
+    radial-gradient(4px 4px at 20px 30px, #bcd7f0 50%, transparent 51%),
+    radial-gradient(3px 3px at 90px 120px, #bcd7f0 50%, transparent 51%),
+    radial-gradient(5px 5px at 160px 60px, #bcd7f0 50%, transparent 51%),
+    radial-gradient(3px 3px at 230px 180px, #bcd7f0 50%, transparent 51%),
+    radial-gradient(4px 4px at 300px 90px, #bcd7f0 50%, transparent 51%);
+  background-size: 320px 220px;
+  opacity: 0.9;
+  animation: christmas-snow 20s linear infinite;
+}
+
+body::after {
+  background-size: 450px 330px;
+  opacity: 0.6;
+  animation-duration: 32s;
+}
+
+@keyframes christmas-snow {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100vh); }
+}
+
+/*
+ * A badly animated Santa Claus with his sleigh,
+ * jerking across the bottom of the screen on purpose.
+ * Sizes are in 'vmin' (a percentage of the screen), so that Santa
+ * stays the same size on screen when a visitor zooms in
+ */
+html::after {
+  content: "🦌🦌🛷🎅";
+  position: fixed;
+  bottom: 2.3vmin;
+  left: 0;
+  z-index: 11;
+  pointer-events: none;
+  font-size: 5.7vmin;
+  white-space: nowrap;
+  animation:
+    santa-fly 14s steps(14) infinite,
+    santa-wobble 0.6s steps(2) infinite;
+}
+
+@keyframes santa-fly {
+  from { translate: 110vw 0; }
+  to   { translate: -40vmin 0; }
+}
+
+@keyframes santa-wobble {
+  from { rotate: -12deg; }
+  to   { rotate: 12deg; }
+}
+
+/* No falling snow and no Santa for visitors who asked for less motion */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  html::after {
+    display: none;
+  }
+}
