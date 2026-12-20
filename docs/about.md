@@ -1,0 +1,49 @@
+# About
+
+Hi, I am Richèl Bilderbeek.
+
+## How to pronounce my name
+
+Language |Pronunciation
+---------|-------------
+**Dutch**|'Rie-sjel'
+English  |'Rea-shell'
+French   |'Richèl'
+German   |'Ri-shäll'
+Swedish  |'Ri-kjell'
+
+## Research
+
+I did my PhD at the University of Groningen,
+with the thesis 'Speciation and the error we make in phylogenetic inference'
+(defended on 2020-09-18).
+I have written peer-reviewed papers on, among others,
+Bayesian phylogenetics and immunology,
+and R packages such as `babette` and `mcbette`.
+
+See [Talks and papers](https://richelbilderbeek.github.io/talks_and_papers/)
+for all my papers, talks and posters.
+
+## Teaching
+
+I am a trained biology teacher and have been teaching since 2008,
+to learners aged 8 to 88.
+Since 2023, I teach at UPPMAX.
+
+See [Teaching](https://richelbilderbeek.github.io/teaching/)
+for my teaching activities, material and teaching style.
+
+## Making things
+
+In my free time, I make
+[games](https://richelbilderbeek.github.io/games/),
+[tools](https://richelbilderbeek.github.io/tools/),
+[libraries and packages](https://richelbilderbeek.github.io/libraries_and_packages/),
+[machines](https://richelbilderbeek.github.io/machines/),
+[music](https://richelbilderbeek.github.io/music/),
+[RichelCult](https://richelbilderbeek.github.io/richelcult/)
+and [Levend Cluedo](https://richelbilderbeek.github.io/levend_cluedo/) plays.
+
+## Contact
+
+- GitHub: [richelbilderbeek](https://github.com/richelbilderbeek)

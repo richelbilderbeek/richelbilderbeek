@@ -158,6 +158,7 @@ def main() -> None:
             link_title(start_page, site_url(config, repo))
         site_nav = config.get("nav", ["README.md"])
         nav.append({section_title(config, name): prefix_nav(site_nav, name)})
+    nav.append({"About": "about.md"})
 
     template = (ROOT / "zensical.toml").read_text(encoding="utf-8")
     marker = "nav = []  # filled in by scripts/stitch.py"
