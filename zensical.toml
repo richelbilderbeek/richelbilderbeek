@@ -8,11 +8,19 @@ repo_url = "https://github.com/richelbilderbeek/richelbilderbeek"
 # Count visitors per page with GoatCounter, see docs/javascripts/goatcounter.js
 extra_javascript = [
   "javascripts/goatcounter.js",
+  # Marks each page with its section, e.g. <body data-section="games">
+  "javascripts/section_class.js",
 ]
 
 # Seasonal theme, e.g. Christmas in December.
 # Set by scripts/select_seasonal_theme.sh
-extra_css = ["stylesheets/seasonal_theme.css"]
+# Section styles: retro gaming for games, woodworking for tools,
+# see docs/stylesheets/games.css and docs/stylesheets/tools.css
+extra_css = [
+  "stylesheets/seasonal_theme.css",
+  "stylesheets/games.css",
+  "stylesheets/tools.css",
+]
 
 nav = []  # filled in by scripts/stitch.py
 
