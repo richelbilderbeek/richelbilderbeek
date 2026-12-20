@@ -60,4 +60,10 @@ Each of my websites has its own 'About me' page:
 
 ## Contact
 
-- GitHub: [richelbilderbeek](https://github.com/richelbilderbeek)
+<div class="contact-list" markdown>
+
+- :fontawesome-brands-github:{ .icon-github } GitHub: [richelbilderbeek](https://github.com/richelbilderbeek)
+- :fontawesome-brands-orcid:{ .icon-orcid } ORCID: [0000-0003-1107-7049](https://orcid.org/0000-0003-1107-7049)
+- :fontawesome-solid-building-columns:{ .icon-uu } [Uppsala University staff page](https://katalog.uu.se/profile/?id=N21-617)
+
+</div>

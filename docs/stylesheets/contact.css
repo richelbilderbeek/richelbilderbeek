@@ -1,0 +1,29 @@
+/* Contact list with logos, as used in docs/about.md */
+.md-typeset .contact-list ul {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.md-typeset .contact-list ul li {
+  margin-left: 0;
+  margin-bottom: 0.5em;
+}
+
+.md-typeset .contact-list .twemoji {
+  width: 1.4em;
+  margin-right: 0.5em;
+  text-align: center;
+}
+
+.md-typeset .contact-list .twemoji svg {
+  width: 1.2em;
+  max-height: 1.2em;
+}
+
+/* Brand colours of the logos */
+.icon-github { color: #181717; }
+.icon-orcid { color: #a6ce39; }
+.icon-uu { color: #990000; }
+
+[data-md-color-scheme="slate"] .icon-github { color: #f0f6fc; }

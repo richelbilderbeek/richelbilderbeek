@@ -13,6 +13,8 @@ extra_javascript = [
 ]
 
 extra_css = [
+  # Logos in the contact list of the About page
+  "stylesheets/contact.css",
   # Each section has its own style, taken from the 'extra_css'
   # of its website, e.g. https://github.com/richelbilderbeek/machines
   # Stylesheets of the websites: filled in by scripts/stitch.py
