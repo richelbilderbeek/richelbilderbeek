@@ -66,6 +66,6 @@ Each of my websites has its own 'About me' page:
 - :fontawesome-brands-orcid:{ .icon-orcid } ORCID: [0000-0003-1107-7049](https://orcid.org/0000-0003-1107-7049)
 - :fontawesome-solid-building-columns:{ .icon-uu } [Uppsala University staff page](https://katalog.uu.se/profile/?id=N21-617)
 - :fontawesome-brands-r-project:{ .icon-r } [R Package Scholar](https://rscholar.com/aut/Rich%C3%A8l+J.C.+Bilderbeek)
-- :fontawesome-solid-file-lines:{ .icon-cv } [Curriculum vitae](https://github.com/richelbilderbeek/cv)
+- :fontawesome-solid-file-lines:{ .icon-cv } [Curriculum vitae](https://richelbilderbeek.github.io/cv/)
 
 </div>
