@@ -9,7 +9,6 @@ on:
       - main
   # Rebuild daily around midnight Stockholm time (cron is in UTC),
   # to pick up changes in the stitched websites
-  # and to switch the seasonal theme (e.g. Christmas in December)
   schedule:
     - cron: "7 23 * * *"
 
@@ -35,8 +34,6 @@ jobs:
         with:
           python-version: 3.x
       - run: pip install zensical
-      - name: Select seasonal theme
-        run: ./scripts/select_seasonal_theme.sh
       - run: python3 scripts/stitch.py
       - run: zensical build --clean
         working-directory: build
