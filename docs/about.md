@@ -44,6 +44,20 @@ In my free time, I make
 [RichelCult](https://richelbilderbeek.github.io/richelcult/)
 and [Levend Cluedo](https://richelbilderbeek.github.io/levend_cluedo/) plays.
 
+## More about me
+
+Each of my websites has its own 'About me' page:
+
+- [Me as a researcher](talks_and_papers/about_me.md)
+- [Me as a teacher](teaching/about_me/README.md)
+- [Me as a game developer](games/about_me.md)
+- [Me as a tool developer](tools/about_me.md)
+- [Me as a writer of libraries and packages](libraries_and_packages/about_me.md)
+- [Me as a maker of machines](machines/about_me.md)
+- [Me as a musician](music/about_me.md)
+- [Me as a writer and maker of 'cult'](richelcult/about_me.md)
+- [Me as a writer of Levend Cluedo scripts](levend_cluedo/about_me.md)
+
 ## Contact
 
 - GitHub: [richelbilderbeek](https://github.com/richelbilderbeek)
