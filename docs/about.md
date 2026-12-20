@@ -64,9 +64,13 @@ Each of my websites has its own 'About me' page:
 
 - :fontawesome-brands-github:{ .icon-github } GitHub: [richelbilderbeek](https://github.com/richelbilderbeek)
 - :fontawesome-brands-orcid:{ .icon-orcid } ORCID: [0000-0003-1107-7049](https://orcid.org/0000-0003-1107-7049)
+- :fontawesome-brands-linkedin:{ .icon-linkedin } [LinkedIn](https://www.linkedin.com/in/richel-j-c-bilderbeek-1412bb314/)
 - :simple-googlescholar:{ .icon-scholar } [Google Scholar](https://scholar.google.com/citations?hl=en&user=J9IDeNcAAAAJ)
 - :fontawesome-solid-building-columns:{ .icon-uu } [Uppsala University staff page](https://katalog.uu.se/profile/?id=N21-617)
+- :fontawesome-solid-dna:{ .icon-nbis } [NBIS staff page](https://nbis.se/staff/employee-richel-bilderbeek)
 - :fontawesome-brands-r-project:{ .icon-r } [R Package Scholar](https://rscholar.com/aut/Rich%C3%A8l+J.C.+Bilderbeek)
+- :material-hexagon-outline:{ .icon-ropensci } [rOpenSci](https://ropensci.org/author/rich%C3%A8l-j.c.-bilderbeek/)
+- :fontawesome-solid-podcast:{ .icon-cppcast } [CppCast](https://cppcast.com/guests/richel_bilderbeek/)
 - :fontawesome-solid-file-lines:{ .icon-cv } [Curriculum vitae](https://richelbilderbeek.github.io/cv/)
 
 </div>

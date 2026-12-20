@@ -26,8 +26,13 @@
 .icon-orcid { color: #a6ce39; }
 .icon-uu { color: #990000; }
 .icon-scholar { color: #4285f4; }
+.icon-linkedin { color: #0a66c2; }
+.icon-nbis { color: #2b8a3e; }
+.icon-ropensci { color: #1d283f; }
+.icon-cppcast { color: #0a5a9c; }
 .icon-r { color: #276dc3; }
 .icon-cv { color: #2c3e50; }
 
 [data-md-color-scheme="slate"] .icon-github,
-[data-md-color-scheme="slate"] .icon-cv { color: #f0f6fc; }
+[data-md-color-scheme="slate"] .icon-cv,
+[data-md-color-scheme="slate"] .icon-ropensci { color: #f0f6fc; }
