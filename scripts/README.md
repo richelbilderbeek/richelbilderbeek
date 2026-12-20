@@ -29,7 +29,11 @@ This repository holds no content of those websites. Instead,
 3. makes the title of its start page link to the original website,
 4. takes the `nav` from its `zensical.toml` (or `mkdocs.yml`), prefixes it with `[name]/`
    and adds it as one section (a tab) to the combined nav,
-5. writes `build/zensical.toml`, based on [zensical.toml](../zensical.toml).
+5. takes the stylesheets (`extra_css`) from its `zensical.toml`,
+   so the section looks like the original website.
+   Such a stylesheet must only style pages with `<body data-section="[name]">`,
+   which [section_class.js](../docs/javascripts/section_class.js) sets,
+6. writes `build/zensical.toml`, based on [zensical.toml](../zensical.toml).
 
 The landing page is [docs/index.md](../docs/index.md).
 

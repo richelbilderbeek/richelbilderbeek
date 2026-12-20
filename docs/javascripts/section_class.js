@@ -1,6 +1,8 @@
 // Mark the page with the section of the super-website it belongs to,
 // e.g. <body data-section="games"> for every page under games/,
-// so that a section can have its own style (see docs/stylesheets/games.css).
+// so that a section can have its own style.
+// That style comes from the website of that section,
+// e.g. docs/stylesheets/games.css in https://github.com/richelbilderbeek/games
 //
 // The site uses instant navigation, which loads pages without a browser refresh,
 // so the section is set again each time Zensical reports a page load.

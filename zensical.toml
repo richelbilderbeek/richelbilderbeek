@@ -12,18 +12,13 @@ extra_javascript = [
   "javascripts/section_class.js",
 ]
 
-# Seasonal theme, e.g. Christmas in December.
-# Set by scripts/select_seasonal_theme.sh
-# Each section has its own style, see docs/stylesheets/<section>.css
 extra_css = [
+  # Seasonal theme, e.g. Christmas in December.
+  # Set by scripts/select_seasonal_theme.sh
   "stylesheets/seasonal_theme.css",
-  "stylesheets/games.css",
-  "stylesheets/tools.css",
-  "stylesheets/libraries_and_packages.css",
-  "stylesheets/machines.css",
-  "stylesheets/richelcult.css",
-  "stylesheets/levend_cluedo.css",
-  "stylesheets/talks_and_papers.css",
+  # Each section has its own style, taken from the 'extra_css'
+  # of its website, e.g. https://github.com/richelbilderbeek/machines
+  # Stylesheets of the websites: filled in by scripts/stitch.py
 ]
 
 nav = []  # filled in by scripts/stitch.py

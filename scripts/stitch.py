@@ -9,10 +9,14 @@ For each source repository listed in SITES this script:
    link to the original website,
 4. reads the 'nav' from its zensical.toml (or mkdocs.yml)
    and prefixes every page with '<name>/',
-   so it becomes one section of the combined nav.
+   so it becomes one section of the combined nav,
+5. reads the stylesheets ('extra_css') from its zensical.toml,
+   so the section looks the same as the original website.
+   Such a stylesheet must only style pages with <body data-section="<name>">,
+   which docs/javascripts/section_class.js sets on the combined website.
 
 It then writes build/zensical.toml, based on zensical.toml in this
-repository, with the combined nav filled in.
+repository, with the combined nav and stylesheets filled in.
 The landing page (docs/index.md in this repository) is copied as well.
 
 Build the result with:
@@ -147,6 +151,7 @@ def main() -> None:
     shutil.copytree(ROOT / "docs", DOCS, dirs_exist_ok=True)
 
     nav = [{"Start": "index.md"}]
+    extra_css = []
     for name, repo, branch in SITES:
         print(f"Adding {repo} ({branch}) as '{name}/'")
         source = SOURCES / name
@@ -158,6 +163,7 @@ def main() -> None:
             link_title(start_page, site_url(config, repo))
         site_nav = config.get("nav", ["README.md"])
         nav.append({section_title(config, name): prefix_nav(site_nav, name)})
+        extra_css += [f"{name}/{css}" for css in config.get("extra_css", [])]
     nav.append({"About": "about.md"})
 
     template = (ROOT / "zensical.toml").read_text(encoding="utf-8")
@@ -165,6 +171,11 @@ def main() -> None:
     if marker not in template:
         raise RuntimeError(f"Line '{marker}' not found in zensical.toml")
     config_text = template.replace(marker, "nav = " + to_toml(nav))
+    css_marker = "  # Stylesheets of the websites: filled in by scripts/stitch.py\n"
+    if css_marker not in config_text:
+        raise RuntimeError(f"Line '{css_marker.strip()}' not found in zensical.toml")
+    css_lines = "".join(f"  {to_toml(css)},\n" for css in extra_css)
+    config_text = config_text.replace(css_marker, css_lines)
     (BUILD / "zensical.toml").write_text(config_text, encoding="utf-8")
     print(f"Done. Now run: cd {BUILD.relative_to(ROOT)} && zensical build --clean")
 
