@@ -1,0 +1,175 @@
+/*
+ * Newspaper style for the 'talks_and_papers' section.
+ *
+ * Fairly subtle: a newsprint background, a blackletter masthead,
+ * bold headlines and a serif body text, as in a broadsheet.
+ *
+ * Only used on pages under talks_and_papers/,
+ * which get <body data-section="talks_and_papers">
+ * from docs/javascripts/section_class.js
+ */
+
+/* Self-hosted, so no visitor data goes to Google; license in docs/fonts */
+@font-face {
+  font-family: "UnifrakturMaguntia";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/unifrakturmaguntia-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("../fonts/playfair-display-latin-900-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/playfair-display-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Old Standard TT";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/old-standard-tt-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Old Standard TT";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/old-standard-tt-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Old Standard TT";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/old-standard-tt-latin-700-normal.woff2") format("woff2");
+}
+
+body[data-section="talks_and_papers"] {
+  --news-masthead-font: "UnifrakturMaguntia", "Old English Text MT", serif;
+  --news-headline-font: "Playfair Display", Georgia, serif;
+  --news-body-font: "Old Standard TT", Georgia, serif;
+  --news-ink: #1c1b19;
+  --news-paper: #f7f4ec;
+  --news-rule: #1c1b19;
+}
+
+[data-md-color-scheme="slate"] body[data-section="talks_and_papers"],
+body[data-section="talks_and_papers"][data-md-color-scheme="slate"] {
+  --news-ink: #e8e4da;
+  --news-paper: transparent;
+  --news-rule: #bdb8ab;
+}
+
+/* Newsprint */
+body[data-section="talks_and_papers"] .md-main {
+  background-color: var(--news-paper);
+}
+
+/* Serif body text, justified like a newspaper column */
+body[data-section="talks_and_papers"] .md-typeset {
+  font-family: var(--news-body-font);
+  font-size: 0.85rem;
+}
+
+body[data-section="talks_and_papers"] .md-typeset p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+body[data-section="talks_and_papers"] .md-typeset h1,
+body[data-section="talks_and_papers"] .md-typeset h2,
+body[data-section="talks_and_papers"] .md-typeset h3,
+body[data-section="talks_and_papers"] .md-typeset h4 {
+  color: var(--news-ink);
+  letter-spacing: 0;
+}
+
+body[data-section="talks_and_papers"] .md-typeset h1 a,
+body[data-section="talks_and_papers"] .md-typeset h2 a,
+body[data-section="talks_and_papers"] .md-typeset h3 a,
+body[data-section="talks_and_papers"] .md-typeset h4 a {
+  color: inherit;
+}
+
+/* The page title as the masthead of a newspaper */
+body[data-section="talks_and_papers"] .md-typeset h1 {
+  font-family: var(--news-masthead-font);
+  font-weight: 400;
+  font-size: 2.8rem;
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--news-rule);
+  border-bottom: 4px double var(--news-rule);
+}
+
+/* Headlines */
+body[data-section="talks_and_papers"] .md-typeset h2 {
+  font-family: var(--news-headline-font);
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  padding-top: 0.5rem;
+  border-top: 2px solid var(--news-rule);
+}
+
+/* Sub-headlines */
+body[data-section="talks_and_papers"] .md-typeset h3,
+body[data-section="talks_and_papers"] .md-typeset h4 {
+  font-family: var(--news-headline-font);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--news-rule);
+}
+
+body[data-section="talks_and_papers"] .md-typeset h4 {
+  font-size: 1rem;
+  border-top-style: dotted;
+}
+
+/* Tables as the listings in a newspaper */
+body[data-section="talks_and_papers"] .md-typeset table:not([class]) {
+  font-size: 0.75rem;
+  border: none;
+  border-top: 2px solid var(--news-rule);
+  border-bottom: 2px solid var(--news-rule);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+body[data-section="talks_and_papers"] .md-typeset table:not([class]) th {
+  font-family: var(--news-body-font);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: transparent;
+  border-bottom: 1px solid var(--news-rule);
+}
+
+body[data-section="talks_and_papers"] .md-typeset table:not([class]) td {
+  border-top: 1px dotted rgba(28, 27, 25, 0.3);
+}
+
+/* Photos as newspaper pictures, slightly desaturated */
+body[data-section="talks_and_papers"] .md-typeset img:not(table img) {
+  border: 1px solid var(--news-rule);
+  filter: grayscale(0.35) contrast(1.05);
+}

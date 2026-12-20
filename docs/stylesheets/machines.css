@@ -1,0 +1,128 @@
+/*
+ * Machine / metalworks style for the 'machines' section.
+ *
+ * Subtle on purpose: brushed steel, stencilled titles,
+ * riveted plates and steel frames around the photos.
+ *
+ * Only used on pages under machines/, which get <body data-section="machines">
+ * from docs/javascripts/section_class.js
+ */
+
+/* Self-hosted, so no visitor data goes to Google; license in docs/fonts */
+@font-face {
+  font-family: "Saira Stencil One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/saira-stencil-one-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/barlow-condensed-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+}
+
+body[data-section="machines"] {
+  --metal-stencil-font: "Saira Stencil One", Impact, sans-serif;
+  --metal-font: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --metal-dark: #3b4650;
+  --metal-mid: #8a949c;
+  --metal-light: #d9dee2;
+  --metal-shine: #f4f6f7;
+  --metal-rivet: radial-gradient(circle at 35% 35%, #ffffff 0, #aab3ba 35%, #5b6770 70%);
+}
+
+[data-md-color-scheme="slate"] body[data-section="machines"],
+body[data-section="machines"][data-md-color-scheme="slate"] {
+  --metal-dark: #c9d1d7;
+  --metal-light: #3b4650;
+  --metal-shine: transparent;
+}
+
+/* Faintly brushed steel behind the content */
+body[data-section="machines"] .md-main {
+  background-color: var(--metal-shine);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(59, 70, 80, 0.018) 0,
+    rgba(59, 70, 80, 0.018) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Stencilled page title */
+body[data-section="machines"] .md-typeset h1 {
+  font-family: var(--metal-stencil-font);
+  font-weight: 400;
+  font-size: 2.3rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--metal-dark);
+}
+
+body[data-section="machines"] .md-typeset h1 a,
+body[data-section="machines"] .md-typeset h2 a,
+body[data-section="machines"] .md-typeset h3 a {
+  color: inherit;
+}
+
+/* Section titles on a riveted steel plate */
+body[data-section="machines"] .md-typeset h2 {
+  font-family: var(--metal-font);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #2b333a;
+  padding: 0.35rem 1.6rem;
+  border: 1px solid var(--metal-mid);
+  border-radius: 3px;
+  background:
+    var(--metal-rivet) left 0.5rem center / 0.5rem 0.5rem no-repeat,
+    var(--metal-rivet) right 0.5rem center / 0.5rem 0.5rem no-repeat,
+    linear-gradient(to bottom, #eef1f3, #c4cbd0);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* Machine names in condensed capitals */
+body[data-section="machines"] .md-typeset h3 {
+  font-family: var(--metal-font);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--metal-dark);
+  padding-bottom: 0.2rem;
+  border-bottom: 2px solid var(--metal-light);
+}
+
+/* Photos in a steel frame */
+body[data-section="machines"] .md-typeset img:not(table img) {
+  padding: 4px;
+  background: linear-gradient(135deg, #f4f6f7, #9aa4ab 50%, #e3e7ea);
+  border: 1px solid var(--metal-mid);
+  border-radius: 3px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  margin: 0 0.6rem 0.8rem 0;
+}
+
+body[data-section="machines"] .md-typeset table:not([class]) th {
+  font-family: var(--metal-font);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: linear-gradient(to bottom, #eef1f3, #d0d6da);
+  color: #2b333a;
+}

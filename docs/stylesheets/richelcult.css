@@ -1,0 +1,261 @@
+/*
+ * Theatrical, artistic style for the 'richelcult' section.
+ *
+ * Not subtle, on purpose: a dark stage with a spotlight,
+ * red velvet curtains that open when you arrive,
+ * golden poster titles and a playbill of works.
+ *
+ * Only used on pages under richelcult/, which get <body data-section="richelcult">
+ * from docs/javascripts/section_class.js
+ */
+
+/* Self-hosted, so no visitor data goes to Google; license in docs/fonts */
+@font-face {
+  font-family: "Abril Fatface";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/abril-fatface-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/playfair-display-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/playfair-display-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/playfair-display-latin-700-normal.woff2") format("woff2");
+}
+
+/* The stage: dark, with cream text and golden links, also in light mode */
+body[data-section="richelcult"],
+body[data-section="richelcult"][data-md-color-scheme] {
+  --stage-gold: #e6b84a;
+  --stage-gold-light: #f6dc8c;
+  --stage-red: #8e0e1c;
+  --stage-dark-red: #4a0710;
+  --stage-black: #140a0c;
+  --stage-poster-font: "Abril Fatface", "Playfair Display", Georgia, serif;
+  --stage-font: "Playfair Display", Georgia, serif;
+  --md-default-bg-color: var(--stage-black);
+  --md-default-fg-color: rgba(255, 244, 228, 0.9);
+  --md-default-fg-color--light: rgba(255, 244, 228, 0.65);
+  --md-default-fg-color--lighter: rgba(255, 244, 228, 0.35);
+  --md-default-fg-color--lightest: rgba(255, 244, 228, 0.12);
+  --md-typeset-color: rgba(255, 244, 228, 0.9);
+  --md-typeset-a-color: var(--stage-gold);
+  --md-accent-fg-color: var(--stage-gold-light);
+  --md-code-bg-color: rgba(255, 255, 255, 0.06);
+  --md-code-fg-color: rgba(255, 244, 228, 0.9);
+  background-color: var(--stage-black);
+}
+
+/* A spotlight on the stage, and the edge of the stage floor at the bottom */
+body[data-section="richelcult"] .md-main {
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 0%, rgba(255, 226, 150, 0.16), transparent 70%),
+    linear-gradient(to bottom, var(--stage-black), #22100f 85%, #3a1d12);
+}
+
+/* A golden, scalloped pelmet below the header */
+body[data-section="richelcult"] .md-main::before {
+  content: "";
+  display: block;
+  height: 1.6rem;
+  background:
+    radial-gradient(circle at 50% 0, var(--stage-red) 0.9rem, transparent 0.95rem) 0 0 / 2rem 1.6rem repeat-x,
+    linear-gradient(to bottom, var(--stage-dark-red), var(--stage-red) 0.6rem, transparent 0.6rem);
+  border-top: 3px solid var(--stage-gold);
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.6));
+}
+
+/* Red velvet curtains: they open when you arrive, and stay at the sides */
+body[data-section="richelcult"]::before,
+body[data-section="richelcult"]::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 50vw;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to right,
+      #5c0a14 0,
+      #a3172a 1.2rem,
+      #c42a3c 1.8rem,
+      #a3172a 2.4rem,
+      #5c0a14 3.6rem
+    );
+  box-shadow: inset 0 -4rem 4rem rgba(0, 0, 0, 0.5);
+  animation: richelcult-curtain-open 1.6s ease-in-out 0.2s both;
+}
+
+body[data-section="richelcult"]::before {
+  left: 0;
+  --curtain-shift: calc(-50vw + 2.2rem);
+  border-right: 4px solid var(--stage-gold);
+}
+
+body[data-section="richelcult"]::after {
+  right: 0;
+  --curtain-shift: calc(50vw - 2.2rem);
+  border-left: 4px solid var(--stage-gold);
+}
+
+@keyframes richelcult-curtain-open {
+  from { transform: translateX(0); }
+  to   { transform: translateX(var(--curtain-shift)); }
+}
+
+/* Keep the content clear of the curtains */
+@media screen and (min-width: 60em) {
+  body[data-section="richelcult"] .md-main__inner {
+    padding-left: 2.4rem;
+    padding-right: 2.4rem;
+  }
+}
+
+/* No room for curtains on small screens */
+@media screen and (max-width: 44.984375em) {
+  body[data-section="richelcult"]::before,
+  body[data-section="richelcult"]::after {
+    display: none;
+  }
+}
+
+/* Golden poster titles */
+body[data-section="richelcult"] .md-typeset h1 {
+  font-family: var(--stage-poster-font);
+  font-weight: 400;
+  font-size: 3rem;
+  text-align: center;
+  letter-spacing: 0.02em;
+  color: var(--stage-gold);
+  text-shadow: 0 0 1.2rem rgba(230, 184, 74, 0.45), 2px 2px 0 var(--stage-dark-red);
+}
+
+body[data-section="richelcult"] .md-typeset h1::before,
+body[data-section="richelcult"] .md-typeset h1::after {
+  content: "🎭";
+  font-size: 0.6em;
+  vertical-align: middle;
+  margin: 0 0.4em;
+  text-shadow: none;
+}
+
+body[data-section="richelcult"] .md-typeset h1 a,
+body[data-section="richelcult"] .md-typeset h2 a,
+body[data-section="richelcult"] .md-typeset h3 a {
+  color: inherit;
+}
+
+body[data-section="richelcult"] .md-typeset h2,
+body[data-section="richelcult"] .md-typeset h3 {
+  font-family: var(--stage-poster-font);
+  font-weight: 400;
+  color: var(--stage-gold-light);
+  text-align: center;
+}
+
+body[data-section="richelcult"] .md-typeset h2::before,
+body[data-section="richelcult"] .md-typeset h2::after {
+  content: " ✦ ";
+  color: var(--stage-gold);
+}
+
+/* The text in an elegant serif */
+body[data-section="richelcult"] .md-typeset {
+  font-family: var(--stage-font);
+  font-size: 0.85rem;
+}
+
+/* The first paragraph as the italic introduction on a programme */
+body[data-section="richelcult"] .md-content__inner > h1 + p {
+  font-style: italic;
+  font-size: 1.05em;
+  text-align: center;
+  color: var(--stage-gold-light);
+}
+
+/* Lists as a playbill: in two columns, with golden stars */
+body[data-section="richelcult"] .md-typeset > ul {
+  list-style: none;
+  margin-left: 0;
+  padding: 1rem 1.5rem;
+  border: 2px solid var(--stage-gold);
+  outline: 1px solid var(--stage-gold);
+  outline-offset: 4px;
+  background: rgba(142, 14, 28, 0.18);
+}
+
+@media screen and (min-width: 60em) {
+  body[data-section="richelcult"] .md-typeset > ul {
+    column-count: 2;
+    column-gap: 2.5rem;
+    column-rule: 1px solid rgba(230, 184, 74, 0.35);
+  }
+}
+
+body[data-section="richelcult"] .md-typeset > ul > li {
+  break-inside: avoid;
+  margin-left: 0;
+  padding-left: 1.3em;
+  text-indent: -1.3em;
+}
+
+body[data-section="richelcult"] .md-typeset > ul > li::before {
+  content: "★ ";
+  color: var(--stage-gold);
+}
+
+body[data-section="richelcult"] .md-typeset a:hover {
+  text-shadow: 0 0 0.5rem rgba(246, 220, 140, 0.8);
+}
+
+/* Pictures in a gilded frame */
+body[data-section="richelcult"] .md-typeset img:not(table img) {
+  border: 6px solid var(--stage-gold);
+  outline: 2px solid var(--stage-dark-red);
+  box-shadow: 0 0 0 9px #6b4a12, 0 0.8rem 2rem rgba(0, 0, 0, 0.7);
+  margin: 1rem 1rem 1.2rem 0.6rem;
+}
+
+body[data-section="richelcult"] .md-typeset table:not([class]) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+body[data-section="richelcult"] .md-typeset table:not([class]) th {
+  background: var(--stage-red);
+  color: var(--stage-gold-light);
+}
+
+/* The sidebar and breadcrumbs on the dark stage */
+body[data-section="richelcult"] .md-nav__link--active,
+body[data-section="richelcult"] .md-nav__link:hover {
+  color: var(--stage-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-section="richelcult"]::before,
+  body[data-section="richelcult"]::after {
+    animation: none;
+    transform: translateX(var(--curtain-shift));
+  }
+}

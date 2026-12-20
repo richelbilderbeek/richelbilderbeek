@@ -1,0 +1,135 @@
+/*
+ * Library / librarian style for the 'libraries_and_packages' section.
+ *
+ * Subtle on purpose: like a well-kept old library,
+ * with book-like headings, a drop cap and catalogue cards.
+ *
+ * Only used on pages under libraries_and_packages/,
+ * which get <body data-section="libraries_and_packages">
+ * from docs/javascripts/section_class.js
+ */
+
+/* Self-hosted, so no visitor data goes to Google; license in docs/fonts */
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/eb-garamond-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/eb-garamond-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/eb-garamond-latin-600-normal.woff2") format("woff2");
+}
+
+body[data-section="libraries_and_packages"] {
+  --library-font: "EB Garamond", Garamond, Georgia, serif;
+  --library-green: #2f5d50;
+  --library-burgundy: #7a2331;
+  --library-paper: #fcfaf4;
+  --library-card: #fffdf7;
+  --library-line: rgba(47, 93, 80, 0.35);
+}
+
+[data-md-color-scheme="slate"] body[data-section="libraries_and_packages"],
+body[data-section="libraries_and_packages"][data-md-color-scheme="slate"] {
+  --library-green: #8cc5b3;
+  --library-burgundy: #e08a97;
+  --library-paper: transparent;
+  --library-card: rgba(255, 255, 255, 0.03);
+  --library-line: rgba(140, 197, 179, 0.35);
+}
+
+/* Paper-coloured pages */
+body[data-section="libraries_and_packages"] .md-main {
+  background-color: var(--library-paper);
+}
+
+/* Book-like headings */
+body[data-section="libraries_and_packages"] .md-typeset h1,
+body[data-section="libraries_and_packages"] .md-typeset h2,
+body[data-section="libraries_and_packages"] .md-typeset h3,
+body[data-section="libraries_and_packages"] .md-typeset h4 {
+  font-family: var(--library-font);
+  letter-spacing: 0;
+  color: var(--library-green);
+}
+
+body[data-section="libraries_and_packages"] .md-typeset h1 a,
+body[data-section="libraries_and_packages"] .md-typeset h2 a,
+body[data-section="libraries_and_packages"] .md-typeset h3 a,
+body[data-section="libraries_and_packages"] .md-typeset h4 a {
+  color: inherit;
+}
+
+body[data-section="libraries_and_packages"] .md-typeset h1 {
+  font-size: 2.4rem;
+  font-weight: 400;
+  font-variant: small-caps;
+}
+
+/* A chapter title, between two thin lines, with a small ornament */
+body[data-section="libraries_and_packages"] .md-typeset h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--library-line);
+  border-bottom: 3px double var(--library-line);
+}
+
+body[data-section="libraries_and_packages"] .md-typeset h2::before {
+  content: "❦ ";
+  color: var(--library-burgundy);
+  font-variant: normal;
+}
+
+body[data-section="libraries_and_packages"] .md-typeset h3 {
+  font-size: 1.3rem;
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Packages as cards from a card catalogue */
+body[data-section="libraries_and_packages"] .md-typeset h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  background-color: var(--library-card);
+  border: 1px solid var(--library-line);
+  border-left: 4px solid var(--library-burgundy);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* A drop cap on the first paragraph of a page */
+body[data-section="libraries_and_packages"] .md-content__inner > h1 + p::first-letter {
+  float: left;
+  font-family: var(--library-font);
+  font-size: 3.4em;
+  line-height: 0.85;
+  padding: 0.05em 0.1em 0 0;
+  color: var(--library-burgundy);
+}
+
+/* Table headers in small capitals, like an index */
+body[data-section="libraries_and_packages"] .md-typeset table:not([class]) th {
+  font-family: var(--library-font);
+  font-size: 0.85rem;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+  border-bottom: 3px double var(--library-line);
+}

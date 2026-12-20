@@ -14,12 +14,16 @@ extra_javascript = [
 
 # Seasonal theme, e.g. Christmas in December.
 # Set by scripts/select_seasonal_theme.sh
-# Section styles: retro gaming for games, woodworking for tools,
-# see docs/stylesheets/games.css and docs/stylesheets/tools.css
+# Each section has its own style, see docs/stylesheets/<section>.css
 extra_css = [
   "stylesheets/seasonal_theme.css",
   "stylesheets/games.css",
   "stylesheets/tools.css",
+  "stylesheets/libraries_and_packages.css",
+  "stylesheets/machines.css",
+  "stylesheets/richelcult.css",
+  "stylesheets/levend_cluedo.css",
+  "stylesheets/talks_and_papers.css",
 ]
 
 nav = []  # filled in by scripts/stitch.py
