@@ -25,5 +25,8 @@
 .icon-github { color: #181717; }
 .icon-orcid { color: #a6ce39; }
 .icon-uu { color: #990000; }
+.icon-r { color: #276dc3; }
+.icon-cv { color: #2c3e50; }
 
-[data-md-color-scheme="slate"] .icon-github { color: #f0f6fc; }
+[data-md-color-scheme="slate"] .icon-github,
+[data-md-color-scheme="slate"] .icon-cv { color: #f0f6fc; }

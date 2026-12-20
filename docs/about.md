@@ -48,15 +48,15 @@ and [Levend Cluedo](https://richelbilderbeek.github.io/levend_cluedo/) plays.
 
 Each of my websites has its own 'About me' page:
 
-- [Me as a researcher](talks_and_papers/about_me.md)
-- [Me as a teacher](teaching/about_me/README.md)
-- [Me as a game developer](games/about_me.md)
-- [Me as a tool developer](tools/about_me.md)
-- [Me as a writer of libraries and packages](libraries_and_packages/about_me.md)
-- [Me as a maker of machines](machines/about_me.md)
-- [Me as a musician](music/about_me.md)
-- [Me as a writer and maker of 'cult'](richelcult/about_me.md)
-- [Me as a writer of Levend Cluedo scripts](levend_cluedo/about_me.md)
+- 🔬 [Me as a researcher](talks_and_papers/about_me.md)
+- 🧑‍🏫 [Me as a teacher](teaching/about_me/README.md)
+- 🎮 [Me as a game developer](games/about_me.md)
+- 🛠️ [Me as a tool developer](tools/about_me.md)
+- 📦 [Me as a writer of libraries and packages](libraries_and_packages/about_me.md)
+- ⚙️ [Me as a maker of machines](machines/about_me.md)
+- 🎵 [Me as a musician](music/about_me.md)
+- 🎨 [Me as a writer and maker of 'cult'](richelcult/about_me.md)
+- 🎭 [Me as a writer of Levend Cluedo scripts](levend_cluedo/about_me.md)
 
 ## Contact
 
@@ -65,5 +65,7 @@ Each of my websites has its own 'About me' page:
 - :fontawesome-brands-github:{ .icon-github } GitHub: [richelbilderbeek](https://github.com/richelbilderbeek)
 - :fontawesome-brands-orcid:{ .icon-orcid } ORCID: [0000-0003-1107-7049](https://orcid.org/0000-0003-1107-7049)
 - :fontawesome-solid-building-columns:{ .icon-uu } [Uppsala University staff page](https://katalog.uu.se/profile/?id=N21-617)
+- :fontawesome-brands-r-project:{ .icon-r } [R Package Scholar](https://rscholar.com/aut/Rich%C3%A8l+J.C.+Bilderbeek)
+- :fontawesome-solid-file-lines:{ .icon-cv } [Curriculum vitae](https://github.com/richelbilderbeek/cv)
 
 </div>
