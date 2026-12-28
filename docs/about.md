@@ -71,6 +71,7 @@ Each of my websites has its own 'About me' page:
 - :fontawesome-solid-dna:{ .icon-nbis } [NBIS staff page](https://nbis.se/staff/employee-richel-bilderbeek)
 - :fontawesome-brands-r-project:{ .icon-r } [R Package Scholar](https://rscholar.com/aut/Rich%C3%A8l+J.C.+Bilderbeek)
 - :material-hexagon-outline:{ .icon-ropensci } [rOpenSci](https://ropensci.org/author/rich%C3%A8l-j.c.-bilderbeek/)
+- :fontawesome-brands-itch-io:{ .icon-itch } [itch.io](https://richelbilderbeek.itch.io/)
 - :fontawesome-solid-podcast:{ .icon-cppcast } [CppCast](https://cppcast.com/guests/richel_bilderbeek/)
 - :fontawesome-solid-file-lines:{ .icon-cv } [Curriculum vitae](https://richelbilderbeek.github.io/cv/)
 
