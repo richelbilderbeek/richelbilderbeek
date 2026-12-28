@@ -40,6 +40,7 @@ import yaml
 SITES = [
     ("games", "richelbilderbeek/games", "main"),
     ("teaching", "richelbilderbeek/teaching", "main"),
+    ("research", "richelbilderbeek/research", "main"),
     ("tools", "richelbilderbeek/tools", "master"),
     ("libraries_and_packages", "richelbilderbeek/libraries_and_packages", "main"),
     ("machines", "richelbilderbeek/machines", "main"),

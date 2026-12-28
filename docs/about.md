@@ -21,8 +21,8 @@ I have written peer-reviewed papers on, among others,
 Bayesian phylogenetics and immunology,
 and R packages such as `babette` and `mcbette`.
 
-See [Talks and papers](https://richelbilderbeek.github.io/talks_and_papers/)
-for all my papers, talks and posters.
+See [Research](https://richelbilderbeek.github.io/research/)
+for my papers, drafts, experiments and research software.
 
 ## Teaching
 
@@ -48,7 +48,7 @@ and [Levend Cluedo](https://richelbilderbeek.github.io/levend_cluedo/) plays.
 
 Each of my websites has its own 'About me' page:
 
-- 🔬 [Me as a researcher](talks_and_papers/about_me.md)
+- 🔬 [Me as a researcher](research/about_me.md)
 - 🧑‍🏫 [Me as a teacher](teaching/about_me/README.md)
 - 🎮 [Me as a game developer](games/about_me.md)
 - 🛠️ [Me as a tool developer](tools/about_me.md)
@@ -57,6 +57,7 @@ Each of my websites has its own 'About me' page:
 - 🎵 [Me as a musician](music/about_me.md)
 - 🎨 [Me as a writer and maker of 'cult'](richelcult/about_me.md)
 - 🎭 [Me as a writer of Levend Cluedo scripts](levend_cluedo/about_me.md)
+- 🎤 [Me as a speaker and writer](talks_and_papers/about_me.md)
 
 ## Contact
 

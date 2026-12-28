@@ -9,6 +9,7 @@ Website                 | Repository
 ------------------------|------------------------------------------------------------------------------------------------
 [Games](https://richelbilderbeek.github.io/games/)                                   | [games](https://github.com/richelbilderbeek/games)
 [Teaching](https://richelbilderbeek.github.io/teaching/)                             | [teaching](https://github.com/richelbilderbeek/teaching)
+[Research](https://richelbilderbeek.github.io/research/)                             | [research](https://github.com/richelbilderbeek/research)
 [Tools](https://richelbilderbeek.github.io/tools/)                                   | [tools](https://github.com/richelbilderbeek/tools)
 [Libraries and packages](https://richelbilderbeek.github.io/libraries_and_packages/) | [libraries_and_packages](https://github.com/richelbilderbeek/libraries_and_packages)
 [Machines](https://richelbilderbeek.github.io/machines/)                               | [machines](https://github.com/richelbilderbeek/machines)
