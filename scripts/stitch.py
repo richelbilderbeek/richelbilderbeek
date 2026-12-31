@@ -41,7 +41,7 @@ SITES = [
     ("games", "richelbilderbeek/games", "main"),
     ("teaching", "richelbilderbeek/teaching", "main"),
     ("research", "richelbilderbeek/research", "main"),
-    ("tools", "richelbilderbeek/tools", "master"),
+    ("tools", "richelbilderbeek/tools", "main"),
     ("libraries_and_packages", "richelbilderbeek/libraries_and_packages", "main"),
     ("machines", "richelbilderbeek/machines", "main"),
     ("music", "richelbilderbeek/music", "main"),
